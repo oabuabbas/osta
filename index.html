@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSTA: home services marketplace demo</title>
+<meta name="description" content="Try a small home services marketplace in your browser as a customer, a provider and an administrator, in Arabic or English.">
+<meta property="og:title" content="OSTA: home services, booked in Arabic or English"><meta property="og:image" content="https://oabuabbas.github.io/osta/demo/poster.webp">
+<style>
+:root{--paper:#E9EEF4;--surface:#fff;--ink:#0E1B2E;--muted:#4d5a6d;--a:#1D4ED8;--line:rgba(14,27,46,.14);--soft:rgba(14,27,46,.06);--ok:#0B7A4B;--mid:#A85A00;--bad:#C4162A;--gas:#C46A12;--wood:#C9B79E;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--paper:#08090C;--surface:#111318;--ink:#F4F4F3;--muted:#A6A7AD;--a:#FF6A5C;--line:rgba(255,255,255,.14);--soft:rgba(255,255,255,.06);--ok:#3FCB8B;--mid:#FFB04A;--bad:#FF5A63;--gas:#FFB04A;--wood:#4A3F33}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 Inter,"Segoe UI",system-ui,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:28px 16px 56px}img{display:block;width:100%;height:auto}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}h2{font-size:27px;line-height:1.25;margin:0 0 10px}p{margin:0 0 16px;max-width:70ch}a{color:var(--a)}section{margin-top:52px}
+.demo{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px}
+.bar{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-bottom:18px}.set{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:0;padding:0;margin:0;min-width:0}.set legend{float:left;padding:0;margin-right:8px;color:var(--muted);font-size:16px}
+button{font-family:inherit;font-weight:600;font-size:16px;line-height:1.2;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:11px 15px;cursor:pointer}button:hover{border-color:var(--a)}button[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}button:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.go{background:var(--a);border-color:var(--a);color:#fff}@media (prefers-color-scheme:dark){.go{color:#08090C}}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px;border-top:1px solid var(--line);padding-top:18px}.score b{display:block;font-size:27px;line-height:1.2;font-variant-numeric:tabular-nums}.score span{color:var(--muted);font-size:16px}
+.n{color:var(--muted);font-size:16px}dl{margin:0 0 22px;border-top:1px solid var(--line)}dl div{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:4px 28px;padding:12px 0;border-bottom:1px solid var(--line)}dt{font-weight:600}dd{margin:0;color:var(--muted)}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}.pics img{border-radius:14px;border:1px solid var(--line)}figure{margin:0}figcaption{color:var(--muted);font-size:16px;margin-top:8px}
+.tabs{border-bottom:1px solid var(--line);padding-bottom:18px;justify-content:space-between}[role=tablist]{display:flex;flex-wrap:wrap;gap:8px}
+#shop[dir=rtl]{font-family:"Segoe UI",Tahoma,sans-serif}.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px}.two[hidden]{display:none}.col{min-width:0}.demo h3{font-size:20px;line-height:1.3;margin:0 0 12px}
+label.f{display:block;font-size:16px;color:var(--muted);flex:1 1 150px;min-width:0}input[type=text],input[type=number],select{display:block;width:100%;margin-top:6px;font:inherit;font-size:17px;line-height:1.3;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:11px 13px;min-height:48px}select option{color:#0E1B2E;background:#fff}input:focus-visible,select:focus-visible{outline:3px solid var(--a);outline-offset:1px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}.list{list-style:none;margin:18px 0 0;padding:0}.list>li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:15px 0;border-top:1px solid var(--line)}.list.plain>li{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between}.list.plain>li>:first-child{flex:1 1 150px;min-width:0}
+.ic{width:52px;height:52px;border-radius:14px;background:var(--soft);display:grid;place-items:center;color:var(--a)}.ic svg{width:28px;height:28px}.nm{font-weight:600;line-height:1.35}.sub{color:var(--muted);font-size:16px;line-height:1.4}.act{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.pr{font-weight:600;white-space:nowrap}
+.st{display:inline-block;border-radius:8px;padding:4px 10px;font-size:16px;font-weight:600;line-height:1.3;background:var(--soft);white-space:nowrap}.st[data-s="1"]{color:var(--mid)}.st[data-s="2"]{color:var(--a)}.st[data-s="3"],.st[data-s="4"]{color:var(--ok)}.st[data-s="0"]{color:var(--bad)}
+.stars{display:inline-flex;gap:2px}.stars button{border:0;padding:4px;min-width:40px;min-height:44px;font-size:27px;line-height:1;color:var(--muted);background:none}.stars button:hover,.stars button.on{color:var(--mid)}.pg{display:flex;gap:10px;align-items:center;margin-top:14px;color:var(--muted);font-size:16px}button:disabled{opacity:.4;cursor:default;border-color:var(--line)}
+.empty{color:var(--muted);margin:14px 0 0}.side{border-inline-start:1px solid var(--line);padding-inline-start:28px}#say{margin:20px 0 0;padding:14px 16px;border-radius:10px;background:var(--soft);line-height:1.45;min-height:56px;max-width:none}.nums{display:flex;flex-wrap:wrap;gap:26px;margin:0 0 6px}.nums div{color:var(--muted);font-size:16px}.nums b{display:block;color:var(--ink);font-size:28px;line-height:1.2;font-variant-numeric:tabular-nums}
+.pics3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px;margin-top:18px}.pics3 img{border-radius:12px;border:1px solid var(--line)}
+@media (max-width:820px){.two,.pics3,dl div{grid-template-columns:minmax(0,1fr)}.side{border-inline-start:0;padding-inline-start:0;border-top:1px solid var(--line);padding-top:22px}.demo{padding:16px}}@media (max-width:480px){.list>li{grid-template-columns:44px minmax(0,1fr)}.list>li>.act{grid-column:1/-1;justify-content:flex-start}.ic{width:44px;height:44px}}
+</style>
+</head>
+<body>
+<main>
+<h1 class="vh">OSTA</h1>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg"><img src="assets/header-light.svg" width="1692" height="520" alt="OSTA: home services, booked in Arabic or English. Full-stack capstone, Next.js and MongoDB, 2026"></picture>
+
+<section style="margin-top:36px">
+<h2>One booking, three sides</h2>
+<p>Book a service as a customer, accept it as the provider, then come back and rate it. The administrator sees all of it. Everything works in Arabic too.</p>
+<div class="demo" id="shop">
+<div class="bar tabs"><div role="tablist" id="tl"><button type="button" role="tab" id="t0" aria-controls="p0"></button><button type="button" role="tab" id="t1" aria-controls="p1"></button><button type="button" role="tab" id="t2" aria-controls="p2"></button></div>
+<fieldset class="set" id="lang"><legend class="vh">Language</legend><button type="button" data-v="en" lang="en">English</button><button type="button" data-v="ar" lang="ar">العربية</button></fieldset></div>
+<div class="two" role="tabpanel" id="p0" aria-labelledby="t0"><div class="col"><h3 data-t="find"></h3><div class="row"><label class="f"><span data-t="search"></span><input type="text" id="q" maxlength="40" autocomplete="off"></label><label class="f"><span data-t="cat"></span><select id="cat"></select></label><label class="f"><span data-t="max"></span><select id="max"></select></label><label class="f"><span data-t="when"></span><select id="when"></select></label></div><ul class="list" id="services"></ul><div class="pg"><button type="button" id="prev"></button><span id="pgt"></span><button type="button" id="next"></button></div></div><div class="col side"><h3 data-t="mine"></h3><ul class="list plain" id="mine" style="margin-top:0"></ul></div></div>
+<div class="two" role="tabpanel" id="p1" aria-labelledby="t1" hidden><div class="col"><h3 data-t="req"></h3><ul class="list plain" id="reqs" style="margin-top:0"></ul></div><div class="col side"><h3 data-t="addh"></h3><label class="f"><span data-t="sname"></span><input type="text" id="nn" maxlength="40" autocomplete="off"></label><div class="row" style="margin:14px 0"><label class="f"><span data-t="cat"></span><select id="nc"></select></label><label class="f"><span data-t="price"></span><input type="number" id="np" min="1" max="500" value="15" inputmode="numeric"></label></div><button type="button" class="go" id="addb"></button></div></div>
+<div class="two" role="tabpanel" id="p2" aria-labelledby="t2" hidden><div class="col"><h3 data-t="alls"></h3><ul class="list plain" id="adms" style="margin-top:0"></ul></div><div class="col side"><div class="nums" id="nums"></div><h3 data-t="allb" style="margin-top:18px"></h3><ul class="list plain" id="admb" style="margin-top:0"></ul></div></div>
+<p id="say" aria-live="polite"></p>
+</div>
+<p class="n" style="margin-top:14px">A small version written for this page. It does not contain the project’s code. The services are made up, and nothing you do leaves your browser.</p>
+</section>
+
+<section>
+<h2>How it works</h2>
+<picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/how-it-works-tall-dark.svg"><source media="(max-width: 700px)" srcset="assets/how-it-works-tall-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/how-it-works-dark.svg"><img src="assets/how-it-works-light.svg" alt="Four steps: find, book, do the job, review. Administrators see every step, with their own permissions."></picture>
+</section>
+
+<section>
+<h2>The real website</h2>
+<div class="pics3">
+<figure><img src="assets/home.webp" width="1200" height="558" loading="lazy" alt="OSTA home page in English: find trusted home service providers in seconds"><figcaption>Customer landing page</figcaption></figure>
+<figure><img src="assets/home-ar.webp" width="1200" height="558" loading="lazy" alt="OSTA home page in Arabic, laid out from right to left"><figcaption>The same page in Arabic, right to left</figcaption></figure>
+<figure><img src="assets/workflow.webp" width="1200" height="558" loading="lazy" alt="Three steps on the site: search and filter, book easily, verified reviews"><figcaption>Service discovery and booking</figcaption></figure>
+<figure><img src="assets/join.webp" width="1200" height="558" loading="lazy" alt="Sign-up form with a choice between booking services and offering them"><figcaption>Customer and provider sign-up</figcaption></figure>
+</div>
+</section>
+
+<section>
+<h2>At a glance</h2>
+<dl>
+<div><dt>Project</dt><dd>DOT Jordan / Q2 Impact full-stack capstone, 2026</dd></div>
+<div><dt>Roles</dt><dd>Customer, provider and admin workflows, with separate tools and permissions</dd></div>
+<div><dt>Features</dt><dd>Bookings, verified reviews, search and pagination</dd></div>
+<div><dt>Behind it</dt><dd>JWT sign-in, MongoDB APIs, uploads and email</dd></div>
+<div><dt>Languages</dt><dd>Arabic and English, responsive, with full right-to-left layout</dd></div>
+<div><dt>Built with</dt><dd>Next.js 16, React 19, MongoDB, Mongoose, REST APIs and Cloudinary</dd></div>
+</dl>
+<p>Omar Abu Abbass developed the customer, provider and admin journeys, the booking lifecycle and the Arabic and English experience.</p>
+<p><a href="https://drive.google.com/file/d/1L_Kx3hINhJvMbUe2cysHkvYol_jAwvpN/view">Watch the final project</a> · <a href="https://github.com/oabuabbas/osta">Details on GitHub</a> · <a href="https://portfolio-omar-abuabbass.vercel.app/">Portfolio</a></p>
+</section>
+</main>
+<script>
+(() => {
+const $ = id => document.getElementById(id), PER = 4;
+const T = { en: { r: ['Customer', 'Provider', 'Administrator'], find: 'Find a service', search: 'Search', cat: 'Category', max: 'Price up to', when: 'When', any: 'Any', all: 'All', mine: 'My bookings', req: 'Requests', addh: 'Add a service', sname: 'Service name', price: 'Price (JOD)', add: 'Add service', alls: 'All services', allb: 'All bookings', prev: 'Previous', next: 'Next', page: (a, b) => `Page ${a} of ${b}`, jod: n => `${n} JOD`, book: 'Book', none: 'No service matches. Try another word or category.', nomine: 'Nothing booked yet.', noreq: 'No requests yet. Book a service as a customer first.', nob: 'No bookings yet.', st: ['Declined', 'Requested', 'Accepted', 'Completed', 'Reviewed'], acc: 'Accept', dec: 'Decline', done: 'Mark as completed', hide: 'Hide', show: 'Show', hid: 'Hidden from customers', norev: 'No reviews yet', rev: (a, n) => `${a} out of 5 (${n} ${n === 1 ? 'review' : 'reviews'})`, rate: 'Rate this job', star: n => `${n} out of 5`, wait: ['', 'Waiting for the provider.', 'You can rate it when the job is completed.'], ns: 'Services', nb: 'Bookings', nr: 'Reviews',
+    say: { hi: 'Choose a service and press Book.', book: n => `Request sent: ${n}. Now open Provider and accept it.`, acc: n => `${n} is accepted. The customer sees it at once.`, dec: n => `${n} is declined. The customer can book another service.`, done: n => `${n} is completed. Only now can the customer leave a review.`, rate: (n, s) => `Thank you. ${n} now shows a verified review: ${s} out of 5.`, add: n => `${n} is live. Customers can find it now.`, need: 'Write a name for the service first.', hide: n => `${n} is hidden. Customers no longer see it.`, show: n => `${n} is visible again.` }, day: ['Today', 'Tomorrow', 'Saturday'], cats: ['Cleaning', 'Plumbing', 'Electrical', 'Repairs'] },
+  ar: { r: ['العميل', 'مزوّد الخدمة', 'المدير'], find: 'ابحث عن خدمة', search: 'بحث', cat: 'الفئة', max: 'السعر حتى', when: 'الموعد', any: 'أي سعر', all: 'الكل', mine: 'حجوزاتي', req: 'الطلبات', addh: 'أضف خدمة', sname: 'اسم الخدمة', price: 'السعر (دينار)', add: 'إضافة الخدمة', alls: 'كل الخدمات', allb: 'كل الحجوزات', prev: 'السابق', next: 'التالي', page: (a, b) => `صفحة ${a} من ${b}`, jod: n => `${n} دينار`, book: 'احجز', none: 'لا توجد خدمة مطابقة. جرّب كلمة أو فئة أخرى.', nomine: 'لا توجد حجوزات بعد.', noreq: 'لا توجد طلبات بعد. احجز خدمة كعميل أولًا.', nob: 'لا توجد حجوزات بعد.', st: ['مرفوض', 'قيد الطلب', 'مقبول', 'مكتمل', 'تم التقييم'], acc: 'قبول', dec: 'رفض', done: 'تم إنجاز العمل', hide: 'إخفاء', show: 'إظهار', hid: 'مخفية عن العملاء', norev: 'لا توجد تقييمات بعد', rev: (a, n) => `${a} من 5 (عدد التقييمات: ${n})`, rate: 'قيّم هذا العمل', star: n => `${n} من 5`, wait: ['', 'بانتظار مزوّد الخدمة.', 'يمكنك التقييم بعد إنجاز العمل.'], ns: 'الخدمات', nb: 'الحجوزات', nr: 'التقييمات',
+    say: { hi: 'اختر خدمة واضغط احجز.', book: n => `تم إرسال الطلب: ${n}. افتح الآن صفحة مزوّد الخدمة واقبله.`, acc: n => `تم قبول ${n}، ويرى العميل ذلك فورًا.`, dec: n => `تم رفض ${n}. يمكن للعميل حجز خدمة أخرى.`, done: n => `اكتمل ${n}. الآن فقط يستطيع العميل كتابة تقييم.`, rate: (n, s) => `شكرًا لك. يظهر الآن تقييم موثّق على ${n}: ${s} من 5.`, add: n => `نُشرت ${n}، ويمكن للعملاء إيجادها الآن.`, need: 'اكتب اسم الخدمة أولًا.', hide: n => `أُخفيت ${n}، ولم يعد العملاء يرونها.`, show: n => `عادت ${n} للظهور.` }, day: ['اليوم', 'غدًا', 'السبت'], cats: ['تنظيف', 'سباكة', 'كهرباء', 'صيانة'] } };
+const S0 = [[0, 20, 'Deep home cleaning', 'تنظيف منزل شامل'], [1, 12, 'Leaking tap repair', 'إصلاح حنفية تسرّب'], [2, 15, 'Light and switch fitting', 'تركيب إنارة ومفاتيح'], [3, 25, 'Air conditioner service', 'صيانة مكيّف'], [0, 14, 'Sofa and carpet wash', 'غسيل كنب وسجاد'], [1, 30, 'Water heater installation', 'تركيب سخان ماء'], [2, 10, 'Fuse box check', 'فحص لوحة الكهرباء'], [3, 18, 'Door and lock repair', 'إصلاح أبواب وأقفال'], [3, 22, 'Washing machine repair', 'إصلاح غسالة']];
+const ICON = ['M14 3v9M9 12h10l2 13H7zM11 25v-5M14 25v-5M17 25v-5', 'M4 9h11a5 5 0 0 1 5 5v3M4 5v8M9 9V5M6 5h6M20 21c-2 3-2 4 0 5 2-1 2-2 0-5', 'M16 3 7 16h6l-2 10 10-14h-6z', 'M19 4a6 6 0 0 0-7 8L4 20l4 4 8-8a6 6 0 0 0 8-7l-4 4-4-1-1-4z'];
+let svc, books, lang = 'en', page = 0, msg, tab = 0;
+const t = () => T[lang], name = s => s.n[lang] || s.n.en, el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }, btn = (text, fn, cls) => { const b = el('button', cls, text); b.type = 'button'; b.onclick = fn; return b; };
+const icon = c => { const s = el('span', 'ic'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = `<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${ICON[c]}"/></svg>`; return s; }, revs = s => books.filter(b => b.s === s && b.stars), rating = s => { const r = revs(s); return r.length ? t().rev((r.reduce((a, b) => a + b.stars, 0) / r.length).toFixed(1).replace('.0', ''), r.length) : t().norev; };
+const say = (k, ...a) => { msg = [k, a]; }, words = () => { const [k, a] = msg, m = t().say[k]; return typeof m === 'function' ? m(...a.map(x => x && x.n ? name(x) : x)) : m; };
+const status = b => { const s = el('span', 'st', t().st[b.st]); s.dataset.s = b.st; return s; }, move = (b, st, k) => { b.st = st; say(k, b.s); draw(); };
+function match() { const q = $('q').value.trim().toLowerCase(), c = $('cat').value, m = +$('max').value; return svc.filter(s => !s.off && (!q || s.n.en.toLowerCase().includes(q) || s.n.ar.includes(q) || T.en.cats[s.c].toLowerCase().includes(q) || T.ar.cats[s.c].includes(q)) && (c === '' || +c === s.c) && (!m || s.p <= m)); }
+function fill(id, items, keep) { const e = $(id), v = keep ? e.value : ''; e.replaceChildren(...items.map(([val, text]) => { const o = el('option', '', text); o.value = val; return o; })); if (keep && v !== '') e.value = v; }
+function rows(id, items, make, none) { $(id).replaceChildren(...items.map(make)); const p = $(id).parentElement.querySelector(`.empty[data-for="${id}"]`); if (p) p.remove(); if (!items.length) { const e = el('p', 'empty', none); e.dataset.for = id; $(id).after(e); } }
+function info(title, sub, ...more) { const d = el('div'); d.append(el('div', 'nm', title), el('div', 'sub', sub), ...more); return d; }
+function draw() {
+  const L = t(), rtl = lang === 'ar', was = document.activeElement, list = was && was.closest ? was.closest('.list') : null, at = list ? [...list.children].indexOf(was.closest('.list > li')) : -1, order = list ? [...was.closest('li').querySelectorAll('button')].indexOf(was) : -1; $('shop').dir = rtl ? 'rtl' : 'ltr'; $('shop').lang = lang; document.querySelectorAll('[data-t]').forEach(e => { e.textContent = L[e.dataset.t]; }); [0, 1, 2].forEach(i => { const b = $('t' + i); b.textContent = L.r[i]; b.setAttribute('aria-selected', String(i === tab)); b.setAttribute('aria-pressed', String(i === tab)); b.tabIndex = i === tab ? 0 : -1; $('p' + i).hidden = i !== tab; }); $('lang').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === lang)));
+  fill('cat', [['', L.all], ...L.cats.map((c, i) => [i, c])], true); fill('nc', L.cats.map((c, i) => [i, c]), true); fill('max', [['0', L.any], ...[12, 20, 25].map(n => [n, L.jod(n)])], true); fill('when', L.day.map((d, i) => [i, d]), true);
+  const m = match(), pages = Math.max(1, Math.ceil(m.length / PER)); page = Math.min(page, pages - 1);
+  rows('services', m.slice(page * PER, page * PER + PER), s => { const l = el('li'), a = el('div', 'act'), b = btn(L.book, () => { books.push({ s, st: 1, day: +$('when').value }); say('book', s); draw(); }); b.setAttribute('aria-label', `${L.book}: ${name(s)}`); a.append(el('span', 'pr', L.jod(s.p)), b); a.style.alignItems = 'center'; l.append(icon(s.c), info(name(s), `${L.cats[s.c]} · ${rating(s)}`), a); return l; }, L.none);
+  $('prev').textContent = L.prev; $('next').textContent = L.next; $('prev').disabled = page === 0; $('next').disabled = page >= pages - 1; $('pgt').textContent = L.page(page + 1, pages);
+  const rev = [...books].reverse();
+  rows('mine', rev, b => { const l = el('li'), d = info(name(b.s), `${L.day[b.day]} · ${L.jod(b.s.p)}`); if (b.st === 1 || b.st === 2) d.append(el('div', 'sub', L.wait[b.st])); if (b.st === 3) { const s = el('div', 'stars'); s.setAttribute('role', 'group'); s.setAttribute('aria-label', L.rate); for (let i = 1; i <= 5; i++) { const x = btn('★', () => { b.stars = i; b.st = 4; say('rate', b.s, i); draw(); }); x.setAttribute('aria-label', L.star(i)); x.onmouseenter = x.onfocus = () => [...s.children].forEach((y, k) => y.classList.toggle('on', k < i)); s.append(x); } d.append(el('div', 'sub', L.rate), s); } if (b.st === 4) d.append(el('div', 'sub', '★'.repeat(b.stars) + ' ' + L.star(b.stars))); l.append(d, status(b)); return l; }, L.nomine);
+  rows('reqs', rev, b => { const l = el('li'), a = el('div', 'act'); if (b.st === 1) a.append(btn(L.acc, () => move(b, 2, 'acc'), 'go'), btn(L.dec, () => move(b, 0, 'dec'))); else if (b.st === 2) a.append(btn(L.done, () => move(b, 3, 'done'), 'go')); else a.append(status(b)); l.append(info(name(b.s), `${L.day[b.day]} · ${L.jod(b.s.p)}`), a); return l; }, L.noreq);
+  rows('adms', svc, s => { const l = el('li'), a = el('div', 'act'); a.append(btn(s.off ? L.show : L.hide, () => { s.off = !s.off; say(s.off ? 'hide' : 'show', s); draw(); })); l.append(info(name(s), s.off ? L.hid : `${L.cats[s.c]} · ${L.jod(s.p)}`), a); return l; }, '');
+  rows('admb', rev, b => { const l = el('li'); l.append(info(name(b.s), L.day[b.day]), status(b)); return l; }, L.nob); $('nums').replaceChildren(...[[L.ns, svc.filter(s => !s.off).length], [L.nb, books.length], [L.nr, books.filter(b => b.stars).length]].map(([k, v]) => { const d = el('div'); d.append(el('b', '', v), k); return d; }));
+  $('addb').textContent = L.add; $('say').textContent = words();
+  if (list) { const li = list.children[Math.min(at, list.children.length - 1)], b = li && [...li.querySelectorAll('button')]; const to = b && b.length ? b[Math.min(order, b.length - 1)] : $('t' + tab); to.focus({ preventScroll: true }); }
+}
+const open = (i, f) => { tab = i; draw(); if (f) $('t' + i).focus(); }; [0, 1, 2].forEach(i => { $('t' + i).onclick = () => open(i); $('t' + i).onkeydown = e => { const d = (e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0) * (lang === 'ar' ? -1 : 1); if (d) { e.preventDefault(); open((i + d + 3) % 3, true); } }; });
+$('lang').onclick = e => { const b = e.target.closest('button'); if (b) { lang = b.dataset.v; draw(); } }; for (const i of ['q', 'cat', 'max']) $(i).oninput = () => { page = 0; draw(); }; $('prev').onclick = () => { page--; draw(); }; $('next').onclick = () => { page++; draw(); };
+$('addb').onclick = () => { const n = $('nn').value.trim().replace(/\s+/g, ' '); if (!n) { say('need'); draw(); $('nn').focus(); return; } const s = { c: +$('nc').value, p: Math.max(1, Math.min(500, Math.round(+$('np').value) || 1)), n: { en: n, ar: n } }; svc.unshift(s); $('nn').value = ''; say('add', s); draw(); };
+svc = S0.map(([c, p, en, ar]) => ({ c, p, n: { en, ar } })); books = []; say('hi'); draw(); window.demo = { get svc() { return svc; }, get books() { return books; } };
+})();
+</script>
+</body>
+</html>
